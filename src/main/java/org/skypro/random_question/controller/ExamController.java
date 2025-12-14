@@ -2,13 +2,12 @@ package org.skypro.random_question.controller;
 
 import org.skypro.random_question.domain.Question;
 import org.skypro.random_question.service.api.ExaminerService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
 @RestController
+@RequestMapping("/exam")
 public class ExamController {
 
     private final ExaminerService examinerService;
@@ -19,7 +18,6 @@ public class ExamController {
 
     @GetMapping("/exam/get/{amount}")
     public Collection<Question> getQuestions(@PathVariable("amount") int amount) {
-        return null;
+        return examinerService.getQuestions(amount);
     }
-
 }
